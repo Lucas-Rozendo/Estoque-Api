@@ -1,0 +1,23 @@
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .area-impressao,
+  .area-impressao * {
+    visibility: visible !important;
+  }
+
+  .area-impressao {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff;
+  }
+}
+
+@page {
+  margin: 15mm;
+}

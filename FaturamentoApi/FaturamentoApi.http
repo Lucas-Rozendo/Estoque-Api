@@ -1,0 +1,31 @@
+@FaturamentoApi_HostAddress = http://localhost:5066
+
+POST {{FaturamentoApi_HostAddress}}/api/notas
+Content-Type: application/json
+
+{
+  "itens": [
+    {
+      "produtoId": 1,
+      "quantidade": 2
+    },
+    {
+      "produtoId": 2,
+      "quantidade": 1
+    }
+  ]
+}
+
+###
+
+GET {{FaturamentoApi_HostAddress}}/api/notas
+Accept: application/json
+
+###
+
+GET {{FaturamentoApi_HostAddress}}/api/notas/3
+Accept: application/json
+
+###
+
+POST {{FaturamentoApi_HostAddress}}/api/notas/3/imprimir

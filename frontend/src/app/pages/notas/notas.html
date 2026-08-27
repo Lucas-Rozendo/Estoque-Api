@@ -1,0 +1,377 @@
+<div class="pagina-notas">
+
+  <div class="cabecalho-pagina">
+    <div>
+      <h1>Notas Fiscais</h1>
+      <p>Cadastre, acompanhe e processe suas notas fiscais.</p>
+    </div>
+  </div>
+
+  <mat-card class="card-nova-nota">
+
+    <mat-card-header>
+      <mat-card-title>Nova Nota Fiscal</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <div class="formulario-item">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Produto</mat-label>
+
+          <mat-select [(ngModel)]="produtoSelecionadoId">
+
+            <mat-option [value]="0">
+              Selecione um produto
+            </mat-option>
+
+            <mat-option
+              *ngFor="let produto of produtos"
+              [value]="produto.id">
+
+              {{ produto.codigo }} -
+              {{ produto.descricao }}
+              | Saldo: {{ produto.saldo }}
+
+            </mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Quantidade</mat-label>
+
+          <input
+            matInput
+            type="number"
+            min="1"
+            [(ngModel)]="quantidadeSelecionada">
+
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          class="botao-adicionar"
+          (click)="adicionarItem()">
+
+          Adicionar item
+
+        </button>
+
+      </div>
+
+      <div
+        class="itens-nota"
+        *ngIf="novaNota.itens.length > 0">
+
+        <h3>Itens adicionados</h3>
+
+        <div class="tabela-itens">
+
+          <div class="linha-item cabecalho-item">
+
+            <span>Produto</span>
+
+            <span>Quantidade</span>
+
+          </div>
+
+          <div
+            class="linha-item"
+            *ngFor="let item of novaNota.itens">
+
+            <span>
+
+              <ng-container *ngFor="let produto of produtos">
+
+                <span *ngIf="produto.id === item.produtoId">
+
+                  {{ produto.codigo }} -
+                  {{ produto.descricao }}
+
+                </span>
+
+              </ng-container>
+
+            </span>
+
+            <span>
+              {{ item.quantidade }}
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div
+        class="sem-itens"
+        *ngIf="novaNota.itens.length === 0">
+
+        Nenhum item adicionado à nota.
+
+      </div>
+
+      <div class="acoes-nova-nota">
+
+        <button
+          mat-raised-button
+          class="botao-criar"
+          [disabled]="novaNota.itens.length === 0"
+          (click)="cadastrarNota()">
+
+          Criar Nota Fiscal
+
+        </button>
+
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+  <div
+    class="mensagem-erro"
+    *ngIf="mensagemErro">
+
+    {{ mensagemErro }}
+
+  </div>
+
+  <mat-card>
+
+    <mat-card-header>
+
+      <mat-card-title>
+        Notas cadastradas
+      </mat-card-title>
+
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <div
+        class="sem-notas"
+        *ngIf="notas.length === 0">
+
+        Nenhuma nota fiscal cadastrada.
+
+      </div>
+
+      <div class="lista-notas">
+
+        <div
+          class="nota"
+          *ngFor="let nota of notas">
+
+          <div class="nota-cabecalho">
+
+            <div>
+
+              <h3>
+                Nota Fiscal #{{ nota.numero }}
+              </h3>
+
+              <span class="data-nota">
+
+                {{ nota.dataCriacao | date:'dd/MM/yyyy HH:mm' }}
+
+              </span>
+
+            </div>
+
+            <span
+              class="status"
+              [ngClass]="{
+                'status-aberta': nota.status === 'Aberta',
+                'status-fechada': nota.status === 'Fechada'
+              }">
+
+              {{ nota.status }}
+
+            </span>
+
+          </div>
+
+          <div class="nota-conteudo">
+
+            <strong>
+              Itens da nota:
+            </strong>
+
+            <div
+              class="item-nota-fechada"
+              *ngFor="let item of nota.itens">
+
+              <span>
+
+                <ng-container *ngFor="let produto of produtos">
+
+                  <span *ngIf="produto.id === item.produtoId">
+
+                    {{ produto.codigo }} -
+                    {{ produto.descricao }}
+
+                  </span>
+
+                </ng-container>
+
+              </span>
+
+              <span>
+                Quantidade: {{ item.quantidade }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="nota-acoes">
+
+            <button
+              mat-raised-button
+              class="botao-imprimir"
+              *ngIf="nota.status === 'Aberta'"
+              [disabled]="processandoNotaId === nota.id"
+              (click)="imprimirNota(nota)">
+
+              <span
+                *ngIf="processandoNotaId !== nota.id">
+
+                Imprimir Nota
+
+              </span>
+
+              <span
+                class="processando"
+                *ngIf="processandoNotaId === nota.id">
+
+                <span class="spinner"></span>
+
+                Processando...
+
+              </span>
+
+            </button>
+
+            <div
+              class="acoes-fechada"
+              *ngIf="nota.status === 'Fechada'">
+
+              <span class="nota-finalizada">
+                Nota processada
+              </span>
+
+              <button
+                mat-raised-button
+                (click)="reimprimirNota(nota)">
+
+                2ª via
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>
+
+
+<div
+  class="area-impressao"
+  *ngIf="notaParaImprimir">
+
+  <div class="nota-impressao">
+
+    <div class="impressao-cabecalho">
+
+      <h1>Nota Fiscal</h1>
+
+      <h2>
+        Nº {{ notaParaImprimir.numero }}
+      </h2>
+
+    </div>
+
+    <div class="impressao-informacoes">
+
+      <p>
+        <strong>Status:</strong>
+        {{ notaParaImprimir.status }}
+      </p>
+
+      <p>
+        <strong>Data de emissão:</strong>
+        {{ notaParaImprimir.dataCriacao | date:'dd/MM/yyyy HH:mm' }}
+      </p>
+
+    </div>
+
+    <h3>Produtos</h3>
+
+    <table class="tabela-impressao">
+
+      <thead>
+
+        <tr>
+          <th>Código</th>
+          <th>Descrição</th>
+          <th>Quantidade</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <ng-container
+          *ngFor="let item of notaParaImprimir.itens">
+
+          <ng-container
+            *ngFor="let produto of produtos">
+
+            <tr *ngIf="produto.id === item.produtoId">
+
+              <td>
+                {{ produto.codigo }}
+              </td>
+
+              <td>
+                {{ produto.descricao }}
+              </td>
+
+              <td>
+                {{ item.quantidade }}
+              </td>
+
+            </tr>
+
+          </ng-container>
+
+        </ng-container>
+
+      </tbody>
+
+    </table>
+
+    <div class="rodape-impressao">
+
+      Documento emitido pelo Sistema de Notas Fiscais
+
+    </div>
+
+  </div>
+
+</div>

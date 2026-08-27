@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+mat-card {
+  margin-bottom: 24px;
+}
+
+mat-card-content {
+  padding-top: 16px;
+}
+
+.formulario-produto {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.formulario-produto mat-form-field {
+  flex: 1;
+  min-width: 180px;
+}
+
+.formulario-produto button {
+  height: 56px;
+}
+
+.tabela-container {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+table {
+  width: 100%;
+}
+
+.estoque-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.estoque-acoes input {
+  width: 90px;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+
+button {
+  white-space: nowrap;
+}

@@ -1,0 +1,21 @@
+@EstoqueApi_HostAddress = http://localhost:5059
+
+GET {{EstoqueApi_HostAddress}}/api/produtos/1
+Accept: application/json
+
+
+
+###
+
+POST {{EstoqueApi_HostAddress}}/api/produtos
+Content-Type: application/json
+
+{
+  "codigo": "",
+  "descricao": "Mouse",
+  "saldo": 10
+}
+
+###
+
+PUT {{EstoqueApi_HostAddress}}/api/produtos/1/baixar-estoque?quantidade=2

@@ -1,0 +1,28 @@
+.menu {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #dddddd;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #333333;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.menu a:hover {
+  background: #eeeeee;
+}
+
+.menu a.ativo {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.conteudo {
+  padding: 24px;
+}
