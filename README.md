@@ -86,3 +86,119 @@ Caso seja necessário recriar os bancos, execute em cada API:
 
 ```bash
 dotnet ef database update
+```
+
+## Como executar o projeto
+
+### 1. Executar o EstoqueApi
+
+Abra um terminal na pasta:
+
+```bash
+cd EstoqueApi
+```
+
+Execute:
+
+```bash
+dotnet run
+```
+
+### 2. Executar o FaturamentoApi
+
+Abra outro terminal na pasta:
+
+```bash
+cd FaturamentoApi
+```
+
+Execute:
+
+```bash
+dotnet run
+```
+
+### 3. Executar o frontend
+
+Abra outro terminal na pasta:
+
+```bash
+cd frontend
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Depois execute:
+
+```bash
+ng serve
+```
+
+A aplicação ficará disponível em:
+
+```text
+http://localhost:4200
+```
+
+## Fluxo principal de utilização
+
+1. Acesse a tela de produtos.
+2. Cadastre um produto informando código, descrição e saldo.
+3. Acesse a tela de notas fiscais.
+4. Selecione um ou mais produtos.
+5. Informe a quantidade de cada produto.
+6. Crie a nota fiscal.
+7. A nota será criada com status `Aberta`.
+8. Clique em `Imprimir Nota`.
+9. O sistema irá processar os itens e atualizar o estoque.
+10. A nota será alterada para o status `Fechada`.
+11. A tela de impressão será aberta.
+
+## Segunda via
+
+Após uma nota ser processada e fechada, é possível utilizar a opção de segunda via.
+
+A segunda via apenas gera novamente a impressão da nota e não realiza uma nova baixa no estoque.
+
+## Teste de falha entre microsserviços
+
+Para testar o cenário de falha:
+
+1. Execute o frontend.
+2. Execute o `FaturamentoApi`.
+3. Execute o `EstoqueApi`.
+4. Crie uma nota fiscal e mantenha-a com status `Aberta`.
+5. Interrompa o `EstoqueApi`.
+6. Tente imprimir a nota.
+
+O sistema deverá:
+
+- Informar que o serviço de estoque está indisponível.
+- Manter a nota com status `Aberta`.
+- Não concluir a baixa dos produtos.
+
+Depois:
+
+1. Inicie novamente o `EstoqueApi`.
+2. Tente imprimir a nota novamente.
+
+A operação deverá ser concluída normalmente.
+
+## Organização do projeto
+
+```text
+Korp_Teste_LucasRozendo
+├── EstoqueApi
+├── FaturamentoApi
+├── frontend
+├── .gitignore
+└── README.md
+```
+
+## Autor
+
+Lucas Rozendo
